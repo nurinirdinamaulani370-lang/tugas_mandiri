@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Mandiri - Daftar Tugas API</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+        body{
+            background:#f4f6f9;
+        }
+        .container{
+            width:90%;
+            max-width:900px;
+            margin:40px auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 15px rgba(0,0,0,.1);
+        }
+        h1{
+            text-align:center;
+            color:#333;
+            margin-bottom:20px;
+        }
+        p{
+            text-align:center;
+            margin-bottom:20px;
+            color:#666;
+        }
+        .btn{
+            display:block;
+            margin:0 auto 20px;
+            padding:12px 20px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+        .btn:hover{
+            background:#0056b3;
+        }
+        table{
+            width:100%;
+            border-collapse:collapse;
+            display:none;
+        }
+        th, td{
+            border:1px solid #ddd;
+            padding:10px;
+            text-align:left;
+        }
+        th{
+            background:#007bff;
+            color:white;
+        }
+        tr:nth-child(even){
+            background:#f8f8f8;
+        }
+        .selesai{
+            color:green;
+            font-weight:bold;
+        }
+        .belum{
+            color:red;
+            font-weight:bold;
+        }
+        #status{
+            text-align:center;
+            margin-bottom:15px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Daftar Tugas API JSONPlaceholder</h1>
+    <p>Klik tombol di bawah untuk menampilkan daftar tugas.</p>
+    <button class="btn" onclick="loadData()">
+        Tampilkan Daftar Tugas
+    </button>
+    <div id="status"></div>
+    <table id="tabelTugas">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Judul Tugas</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="isiTabel">
+        </tbody>
+    </table>
+</div>
+<script>
+function loadData(){
+    const statusEl = document.getElementById("status");
+    const tabelEl = document.getElementById("tabelTugas");
+    const isiTabel = document.getElementById("isiTabel");
+
+    // 1. Tampilkan status Loading
+    statusEl.innerText = "Sedang mengambil data dari server...";
+    statusEl.style.color = "#333";
+    tabelEl.style.display = "none";
+    isiTabel.innerHTML = "";
+
+    fetch("https://jsonplaceholder.typicode.com/todos")
+        .then(function(response){
+            if(!response.ok){
+                throw new Error("Gagal terhubung ke server (Status: " + response.status + ")");
+            }
+            return response.json();
+        })
+        .then(function(data){
+            statusEl.innerText = "Berhasil memuat " + data.length + " data tugas!";
+            statusEl.style.color = "#333";
+
+            let html = "";
+            data.forEach(function(item, index){
+                const statusTeks = item.completed
+                    ? '<span class="selesai">[Selesai]</span>'
+                    : '<span class="belum">[Belum Selesai]</span>';
+
+                html += "<tr>" +
+                    "<td>" + (index + 1) + "</td>" +
+                    "<td>" + item.title + "</td>" +
+                    "<td>" + statusTeks + "</td>" +
+                    "</tr>";
+            });
+
+            isiTabel.innerHTML = html;
+            tabelEl.style.display = "table";
+        })
+        .catch(function(error){
+            // 2. Menangani jika terjadi Error
+            statusEl.innerText = "Error: " + error.message;
+            statusEl.style.color = "red";
+        });
+}
+</script>
+</body>
+</html>

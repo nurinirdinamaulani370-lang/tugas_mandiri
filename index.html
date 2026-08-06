@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Praktikum - Konsumsi API</title>
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+    body{
+        background:#f4f6f9;
+        min-height:100vh;
+    }
+    header{
+        background:#007bff;
+        color:white;
+        padding:30px 20px;
+        text-align:center;
+    }
+    header h1{
+        margin-bottom:8px;
+    }
+    header p{
+        opacity:.9;
+    }
+    .container{
+        max-width:1000px;
+        margin:30px auto;
+        padding:0 20px;
+    }
+    .grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+        gap:20px;
+    }
+    .card{
+        background:white;
+        border-radius:10px;
+        padding:22px;
+        box-shadow:0 0 15px rgba(0,0,0,.08);
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+        border-top:4px solid #007bff;
+        text-decoration:none;
+        color:inherit;
+        transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover{
+        transform:translateY(-4px);
+        box-shadow:0 6px 20px rgba(0,0,0,.12);
+    }
+    .card .badge{
+        display:inline-block;
+        background:#e7f1ff;
+        color:#007bff;
+        font-size:12px;
+        font-weight:bold;
+        padding:4px 10px;
+        border-radius:20px;
+        width:fit-content;
+    }
+    .card h2{
+        font-size:18px;
+        color:#222;
+    }
+    .card p{
+        font-size:14px;
+        color:#666;
+        line-height:1.4;
+    }
+    .card .buka{
+        margin-top:auto;
+        font-size:14px;
+        font-weight:bold;
+        color:#007bff;
+    }
+    footer{
+        text-align:center;
+        padding:20px;
+        color:#999;
+        font-size:13px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Dashboard Praktikum</h1>
+    <p>Konsumsi REST API dengan JavaScript Fetch &mdash; JSONPlaceholder</p>
+</header>
+
+<div class="container">
+    <div class="grid">
+
+        <a class="card" href="pratikum3.html">
+            <span class="badge">Praktikum 3</span>
+            <h2>Tabel HTML</h2>
+            <p>Menampilkan data pengguna dari API dalam bentuk tabel yang rapi, termasuk data bersarang (nested object).</p>
+            <span class="buka">Buka Halaman &rarr;</span>
+        </a>
+
+        <a class="card" href="pratikum4.html">
+            <span class="badge">Praktikum 4</span>
+            <h2>Loading &amp; Error Handling</h2>
+            <p>Menampilkan indikator loading saat data sedang diambil, serta menangani jika terjadi error koneksi ke server.</p>
+            <span class="buka">Buka Halaman &rarr;</span>
+        </a>
+
+        <a class="card" href="pratikum5.html">
+            <span class="badge">Praktikum 5</span>
+            <h2>Kirim Data (POST)</h2>
+            <p>Mengirim data baru ke API menggunakan method POST melalui form input nama dan email.</p>
+            <span class="buka">Buka Halaman &rarr;</span>
+        </a>
+
+        <a class="card" href="tugasmandiri.html" style="border-top-color:#28a745;">
+            <span class="badge" style="background:#e6f7ec;color:#28a745;">Tugas Mandiri</span>
+            <h2>Daftar Tugas</h2>
+            <p>Menampilkan daftar tugas dari endpoint /todos, lengkap dengan status [Selesai] / [Belum Selesai].</p>
+            <span class="buka" style="color:#28a745;">Buka Halaman &rarr;</span>
+        </a>
+
+    </div>
+</div>
+
+<footer>
+    Dashboard navigasi file praktikum &mdash; SMK Rekayasa Perangkat Lunak
+</footer>
+
+</body>
+</html>
